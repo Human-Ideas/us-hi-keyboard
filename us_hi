@@ -1,0 +1,29 @@
+// US-hi Keyboard Layout v2.1
+// Created by Mauricio Feijo
+// License: CC BY 4.0
+//
+// Dead Key behavior:
+// ' + [vowel/c] -> á, é, í, ó, ú, ç
+// ~ + [a/n/o]   -> ã, ñ, õ
+// ` + a         -> à
+// AltGr + e     -> €
+
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+
+    include "us(basic)"
+    name[Group1]= "English (US-hi)";
+
+    // AC11 is the ' " key. Set to dead_acute to trigger á, é, í, ó, ú, and ç.
+    key <AC11> { [ dead_acute, quotedbl, apostrophe, quotedbl ] };
+
+    // TLDE is the ` ~ key. 
+    // Level 1: dead_grave (waits for 'a' to make 'à')
+    // Level 2: dead_tilde (waits for 'a/n/o' to make 'ã/ñ/õ')
+    key <TLDE> { [ dead_grave, dead_tilde, grave, asciitilde ] };
+
+    // AltGr + e = Euro
+    key <AD03> { [ e, E, EuroSign, EuroSign ] };
+
+    include "level3(ralt_switch)"
+};
